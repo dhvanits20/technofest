@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="NexusAI - AI-Powered Smart Campus Website for students and faculty. Access campus info, AI chatbot, timetables, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <title>NexusAI | Smart Campus</title>
+</head>
+<body>
+    <div id="app">
+
+        <!-- ========== NAVBAR ========== -->
+        <nav class="navbar glass-panel" id="navbar">
+            <div class="nav-brand">
+                <div class="logo-circle"></div>
+                <span class="brand-name">Nexus<span class="accent">AI</span></span>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link active" data-section="home">Home</a>
+                <a href="#academics" class="nav-link" data-section="academics">Academics</a>
+                <a href="#events" class="nav-link" data-section="events">Events</a>
+                <a href="#campus" class="nav-link" data-section="campus">Campus</a>
+                <a href="#support" class="nav-link" data-section="support">Support</a>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                    <svg id="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </button>
+                <div class="notification-wrapper">
+                    <button id="notif-btn" class="btn-icon" title="Notifications">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="notif-badge" id="notif-badge">3</span>
+                    </button>
+                    <div class="notif-dropdown glass-panel hidden" id="notif-dropdown">
+                        <div class="notif-header">Notifications</div>
+                        <div class="notif-item unread"><span class="notif-dot"></span>AI Symposium registration opens tomorrow!</div>
+                        <div class="notif-item unread"><span class="notif-dot"></span>New placement drive announced for Oct 18.</div>
+                        <div class="notif-item unread"><span class="notif-dot"></span>Library hours extended during exam week.</div>
+                        <div class="notif-item"><span class="notif-dot read"></span>Campus Wi-Fi upgraded to 1Gbps.</div>
+                    </div>
+                </div> 
+                <button id="login-btn" class="btn btn-outline desktop-only">Portal Login</button>
+                <button id="mobile-menu-btn" class="mobile-menu-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ========== LOGIN / REGISTER MODAL ========== -->
+        <div id="login-modal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <button id="close-modal" class="modal-close-btn">&times;</button>
+                <h2 class="modal-title">Student <span class="accent">Portal</span></h2>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+                <!-- Login Form -->
+                <form class="login-form" id="login-form" data-panel="login">
+                    <div class="input-group">
+                        <label for="student-id">Student ID</label>
+                        <input type="text" id="student-id" placeholder="e.g. NX-2026-001" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="student-pass">Password</label>
+                        <input type="password" id="student-pass" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Login via SSO</button>
+                </form>
+                <!-- Register Form -->
+                <form class="login-form hidden" id="register-form" data-panel="register">
+                    <div class="input-group">
+                        <label for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" placeholder="e.g. Dhvanit Patel" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-email">Email Address</label>
+                        <input type="email" id="reg-email" placeholder="student@nexus.edu" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-dept">Department</label>
+                        <select id="reg-dept" class="select-input" required>
+                            <option value="">Select Department</option>
+                            <option value="cse">Computer Science</option>
+                            <option value="ece">Electronics & Comm.</option>
+                            <option value="mech">Mechanical Engg.</option>
+                            <option value="civil">Civil Engineering</option>
+                            <option value="bba">Business Admin.</option>
+                            <option value="science">Applied Sciences</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-pass">Create Password</label>
+                        <input type="password" id="reg-pass" placeholder="Min. 6 characters" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ========== DEPARTMENT DETAIL MODAL ========== -->
+        <div id="dept-modal" class="modal hidden">
+            <div class="modal-content glass-panel dept-detail-modal">
+                <button class="modal-close-btn" id="dept-modal-close">&times;</button>
+                <img id="dept-modal-img" class="dept-modal-img" src="" alt="Department">
+                <h2 id="dept-modal-title" class="modal-title"></h2>
+                <p id="dept-modal-desc" class="modal-subtitle"></p>
+                <div id="dept-modal-body"></div>
+            </div>
+        </div>
+
+        <!-- ========== HERO SECTION ========== -->
+        <section id="home" class="hero-section">
+            <div class="hero-bg-glow-blue"></div>
+            <div class="hero-bg-glow-green"></div>
+            
+            <div class="hero-content">
+                <div class="hero-badges">
+                    <span class="badge-neon-green">AI-POWERED</span>
+                    <span class="badge-neon-green badge-right">24/7 ACCESS</span>
+                </div>
+                
+                <h1 class="hero-title wix-heading">
+                    <span class="text-neon-green">Smart</span><br>
+                    Campus Hub
+                </h1>
+                <p class="hero-subtitle">Where intelligence & innovation meet student life</p>
+                
+                <div class="hero-actions">
+                    <button class="btn btn-wix-white">Explore Campus &rarr;</button>
+                </div>
+
+                <div class="smart-search wix-search-panel" id="smart-search-box">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="text" id="smart-search-input" placeholder="Search departments, faculty, facilities, timetable..." autocomplete="off">
+                    <div class="search-results glass-panel hidden" id="search-results"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ACADEMICS SECTION ========== -->
+        <section id="academics" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Explore <span class="accent">Academics</span></h2>
+                <p class="section-subtitle">Browse departments, view faculty profiles, and check your timetable.</p>
+            </div>
+
+            <!-- Department Cards -->
+            <div class="dept-grid" id="dept-grid">
+                <div class="dept-card glass-panel transition-all" data-dept="cse">
+                    <img class="dept-card-img" src="./images/dept-cs.png" alt="CS Lab">
+                    <div class="dept-icon">💻</div>
+                    <h3>Computer Science</h3>
+                    <p>AI, ML, Data Science, Cybersecurity</p>
+                    <span class="dept-faculty">32 Faculty</span>
+                </div>
+                <div class="dept-card glass-panel transition-all" data-dept="ece">
+                    <img class="dept-card-img" src="./images/dept-ece.png" alt="ECE Lab">
+                    <div class="dept-icon">📡</div>
+                    <h3>Electronics & Comm.</h3>
+                    <p>VLSI, IoT, Embedded Systems</p>
+                    <span class="dept-faculty">28 Faculty</span>
+                </div>
+                <div class="dept-card glass-panel transition-all" data-dept="mech">
+                    <img class="dept-card-img" src="./images/dept-mech.png" alt="Mech Lab">
+                    <div class="dept-icon">⚙️</div>
+                    <h3>Mechanical Engg.</h3>
+                    <p>Robotics, Thermodynamics, CAD</p>
+                    <span class="dept-faculty">25 Faculty</span>
+                </div>
+                <div class="dept-card glass-panel transition-all" data-dept="civil">
+                    <img class="dept-card-img" src="./images/campus-hero.png" alt="Civil Engineering">
+                    <div class="dept-icon">🏗️</div>
+                    <h3>Civil Engineering</h3>
+                    <p>Structures, Environmental, Geo-tech</p>
+                    <span class="dept-faculty">22 Faculty</span>
+                </div>
+                <div class="dept-card glass-panel transition-all" data-dept="bba">
+                    <img class="dept-card-img" src="./images/campus-hero.png" alt="Business Admin">
+                    <div class="dept-icon">📊</div>
+                    <h3>Business Admin.</h3>
+                    <p>Marketing, Finance, HR Management</p>
+                    <span class="dept-faculty">18 Faculty</span>
+                </div>
+                <div class="dept-card glass-panel transition-all" data-dept="science">
+                    <img class="dept-card-img" src="./images/campus-hero.png" alt="Applied Sciences">
+                    <div class="dept-icon">🔬</div>
+                    <h3>Applied Sciences</h3>
+                    <p>Physics, Chemistry, Mathematics</p>
+                    <span class="dept-faculty">30 Faculty</span>
+                </div>
+            </div>
+
+            <!-- Faculty Spotlight -->
+            <div class="faculty-section" id="faculty-section">
+                <h3 class="sub-title">Faculty <span class="accent">Directory</span></h3>
+                <div class="faculty-grid" id="faculty-grid">
+                    <div class="faculty-card glass-panel">
+                        <div class="faculty-avatar">👨‍🏫</div>
+                        <div class="faculty-info">
+                            <h4>Dr. Rajesh Kumar</h4>
+                            <span class="faculty-dept">Computer Science</span>
+                            <span class="faculty-spec">AI & Machine Learning</span>
+                        </div>
+                    </div>
+                    <div class="faculty-card glass-panel">
+                        <div class="faculty-avatar">👩‍🏫</div>
+                        <div class="faculty-info">
+                            <h4>Prof. Anita Sharma</h4>
+                            <span class="faculty-dept">Electronics</span>
+                            <span class="faculty-spec">VLSI Design</span>
+                        </div>
+                    </div>
+                    <div class="faculty-card glass-panel">
+                        <div class="faculty-avatar">👨‍🔬</div>
+                        <div class="faculty-info">
+                            <h4>Dr. Vikram Singh</h4>
+                            <span class="faculty-dept">Mechanical</span>
+                            <span class="faculty-spec">Robotics & Automation</span>
+                        </div>
+                    </div>
+                    <div class="faculty-card glass-panel">
+                        <div class="faculty-avatar">👩‍💼</div>
+                        <div class="faculty-info">
+                            <h4>Dr. Priya Patel</h4>
+                            <span class="faculty-dept">Business Admin</span>
+                            <span class="faculty-spec">Digital Marketing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timetable -->
+            <div class="timetable-section" id="timetable-section">
+                <h3 class="sub-title">Today's <span class="accent">Timetable</span> — CSE Sem 6</h3>
+                <div class="timetable-controls">
+                    <select id="timetable-dept" class="select-input">
+                        <option value="cse">Computer Science</option>
+                        <option value="ece">Electronics</option>
+                        <option value="mech">Mechanical</option>
+                    </select>
+                    <select id="timetable-day" class="select-input">
+                        <option value="mon">Monday</option>
+                        <option value="tue">Tuesday</option>
+                        <option value="wed">Wednesday</option>
+                        <option value="thu">Thursday</option>
+                        <option value="fri">Friday</option>
+                    </select>
+                </div>
+                <div class="timetable-grid" id="timetable-grid"></div>
+            </div>
+        </section>
+
+        <!-- ========== EVENTS SECTION ========== -->
+        <section id="events" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Upcoming <span class="accent">Events</span></h2>
+                <p class="section-subtitle">Stay updated with everything happening on campus this week.</p>
+            </div>
+            <div class="events-grid">
+                <div class="event-card glass-panel transition-all">
+                    <div class="event-date-box"><span class="ev-day">15</span><span class="ev-month">Oct</span></div>
+                    <div class="event-body">
+                        <span class="event-tag tag-tech">Technology</span>
+                        <h3>AI & Future Tech Symposium</h3>
+                        <p class="event-meta">⏱ 10:00 AM · Main Auditorium · 500 seats</p>
+                        <p class="event-desc">Industry experts discuss the future of AI, LLMs, and how they reshape education and careers.</p>
+                        <button class="btn btn-sm btn-primary" onclick="alert('🎉 You have registered for this event!')">Register Now</button>
+                    </div>
+                </div>
+                <div class="event-card glass-panel transition-all">
+                    <div class="event-date-box"><span class="ev-day">18</span><span class="ev-month">Oct</span></div>
+                    <div class="event-body">
+                        <span class="event-tag tag-career">Career</span>
+                        <h3>Global Tech Placement Drive</h3>
+                        <p class="event-meta">⏱ 09:00 AM · Placement Cell · 300 seats</p>
+                        <p class="event-desc">Top recruiters from Google, Microsoft, and Amazon visiting campus for on-spot hiring.</p>
+                        <button class="btn btn-sm btn-primary" onclick="alert('🎉 You have registered for this event!')">Register Now</button>
+                    </div>
+                </div>
+                <div class="event-card glass-panel transition-all">
+                    <div class="event-date-box"><span class="ev-day">20</span><span class="ev-month">Oct</span></div>
+                    <div class="event-body">
+                        <span class="event-tag tag-workshop">Workshop</span>
+                        <h3>Hands-on ML with Python</h3>
+                        <p class="event-meta">⏱ 02:00 PM · Lab 301 · 60 seats</p>
+                        <p class="event-desc">Build your first neural network in this beginner-friendly 3-hour workshop.</p>
+                        <button class="btn btn-sm btn-primary" onclick="alert('🎉 You have registered for this event!')">Register Now</button>
+                    </div>
+                </div>
+                <div class="event-card glass-panel transition-all">
+                    <div class="event-date-box"><span class="ev-day">22</span><span class="ev-month">Oct</span></div>
+                    <div class="event-body">
+                        <span class="event-tag tag-culture">Culture</span>
+                        <h3>TechnoFest Annual Gala Night</h3>
+                        <p class="event-meta">⏱ 06:00 PM · Open Air Theater · 2000 seats</p>
+                        <p class="event-desc">Music, dance, drama, and the grand prize ceremony for all hackathon winners!</p>
+                        <button class="btn btn-sm btn-primary" onclick="alert('🎉 You have registered for this event!')">Register Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CAMPUS MAP SECTION ========== -->
+        <section id="campus" class="section">
+            <div class="section-header">
+                <h2 class="section-title">Interactive <span class="accent">Campus Map</span></h2>
+                <p class="section-subtitle">Click on any location to see details, directions, and timings.</p>
+            </div>
+            <div class="map-layout">
+                <div class="campus-map glass-panel" id="campus-map">
+                    <div class="map-grid-bg"></div>
+                    <!-- Buildings -->
+                    <div class="map-building" data-name="Block A — CS & IT" data-info="Departments: CSE, IT, AI&DS. Labs: 12. Floors: 4" style="top:15%;left:20%;width:18%;height:22%">
+                        <span>Block A<br>CS & IT</span>
+                    </div>
+                    <div class="map-building bldg-green" data-name="Central Library" data-info="Books: 50,000+. E-journals: 200+. Open: 8AM-10PM" style="top:12%;left:55%;width:20%;height:18%">
+                        <span>Library</span>
+                    </div>
+                    <div class="map-building bldg-purple" data-name="Main Auditorium" data-info="Capacity: 2000. A/C Hall. Used for events & seminars" style="top:45%;left:10%;width:22%;height:20%">
+                        <span>Auditorium</span>
+                    </div>
+                    <div class="map-building bldg-orange" data-name="Block B — ECE & Mech" data-info="Departments: ECE, Mech, Civil. Labs: 18. Floors: 5" style="top:42%;left:45%;width:18%;height:22%">
+                        <span>Block B<br>ECE & Mech</span>
+                    </div>
+                    <div class="map-building bldg-red" data-name="Cafeteria & Food Court" data-info="3 Canteens. Veg & Non-Veg. Open: 7AM-9PM" style="top:75%;left:60%;width:16%;height:15%">
+                        <span>Cafeteria</span>
+                    </div>
+                    <div class="map-building bldg-teal" data-name="Sports Complex" data-info="Cricket, Football, Basketball, Gym, Swimming Pool" style="top:72%;left:18%;width:20%;height:18%">
+                        <span>Sports<br>Complex</span>
+                    </div>
+                    <div class="map-building bldg-pink" data-name="Admin & Placement Cell" data-info="Admissions Office, Dean's Office, Placement Cell" style="top:20%;left:78%;width:16%;height:18%">
+                        <span>Admin</span>
+                    </div>
+                    <!-- Roads -->
+                    <div class="map-road road-h" style="top:38%;left:5%;width:90%"></div>
+                    <div class="map-road road-v" style="top:5%;left:42%;height:88%"></div>
+                </div>
+                <div class="map-info-panel glass-panel" id="map-info-panel">
+                    <h3 id="map-info-title">Select a Building</h3>
+                    <p id="map-info-desc">Click on any building on the map to view its details, departments, and timings.</p>
+                    <div id="map-info-extra"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SUPPORT / FAQ SECTION ========== -->
+        <section id="support" class="section">
+            <div class="section-header">
+                <h2 class="section-title">AI-Generated <span class="accent">Student Support</span></h2>
+                <p class="section-subtitle">Find answers instantly. Our AI has compiled the most frequently asked questions.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-accordion glass-panel">
+                    <div class="faq-item">
+                        <div class="faq-q">What are the admission requirements?<span class="faq-toggle">+</span></div>
+                        <div class="faq-a hidden">Admission requires a valid 12th grade certificate with minimum 60% marks. Apply online through the portal by October 30th. Entrance test scores (JEE/State CET) are considered for merit-based admission.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">What are the library timings?<span class="faq-toggle">+</span></div>
+                        <div class="faq-a hidden">The central library is open from 8:00 AM to 10:00 PM on regular days. During examination weeks, it operates 24/7 with security clearance after midnight.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">How do I connect to campus Wi-Fi?<span class="faq-toggle">+</span></div>
+                        <div class="faq-a hidden">Connect to the network named "Nexus_Secure". Open your browser — a login page will appear. Use your student ID and portal password to authenticate. Speed: up to 1 Gbps.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Where is the placement cell located?<span class="faq-toggle">+</span></div>
+                        <div class="faq-a hidden">The Placement Cell is in the Admin Block (Block C), 2nd Floor, Room 204. Office hours: 9:00 AM – 4:00 PM, Monday to Friday. Contact: placement@nexuscampus.edu</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">How can I apply for a hostel room?<span class="faq-toggle">+</span></div>
+                        <div class="faq-a hidden">Hostel applications open every June for the upcoming academic year. Apply through the Student Portal under "Hostel Services". Allotment is based on distance from campus and academic merit.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">What scholarships are available?<span class="faq-toggle">+</span></div>
+                        <div class="faq-a hidden">We offer Merit Scholarships (top 10% of each department), Need-Based Financial Aid, Sports Scholarships, and Government Scholarships (SC/ST/OBC). Applications open in August each year.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== FOOTER ========== -->
+        <footer class="footer">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="nav-brand footer-brand">
+                        <div class="logo-circle"></div>
+                        <span class="brand-name">Nexus<span class="accent">AI</span></span>
+                    </div>
+                    <p class="footer-desc">AI-Powered Smart Campus — Making education smarter, faster, and more accessible for everyone.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#academics">Academics</a>
+                    <a href="#events">Events</a>
+                    <a href="#campus">Campus Map</a>
+                    <a href="#support">Support</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <a href="#">Student Portal</a>
+                    <a href="#">Online Library</a>
+                    <a href="#">Exam Results</a>
+                    <a href="#">Placement Cell</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>📍 Nexus Campus, Tech City - 400001</p>
+                    <p>📞 +91 98765 43210</p>
+                    <p>✉️ info@nexuscampus.edu</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NexusAI Smart Campus. Built with AI Tools for TechnoFest.</p>
+            </div>
+        </footer>
+
+        <!-- ========== AI CHATBOT ========== -->
+        <div class="chatbot-widget" id="chatbot-widget">
+            <button id="chatbot-toggle" class="chatbot-fab btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </button>
+            <div id="chatbot-panel" class="chatbot-panel glass-panel hidden">
+                <div class="chat-header">
+                    <div class="chat-header-left">
+                        <div class="logo-circle small-dot"></div>
+                        <div>
+                            <span class="chat-title">Nexus AI Assistant</span>
+                            <span class="chat-status">● Online</span>
+                        </div>
+                    </div>
+                    <button id="chatbot-close" class="chat-close">&times;</button>
+                </div>
+                <div class="chat-suggestions" id="chat-suggestions">
+                    <button class="suggestion-chip" data-q="What are the admission requirements?">Admissions</button>
+                    <button class="suggestion-chip" data-q="Show me today's timetable">Timetable</button>
+                    <button class="suggestion-chip" data-q="What events are coming up?">Events</button>
+                    <button class="suggestion-chip" data-q="Where is the library?">Library</button>
+                    <button class="suggestion-chip" data-q="Tell me about placements">Placements</button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="msg msg-ai">
+                        <div class="msg-avatar">🤖</div>
+                        <div class="msg-bubble">Hi! I'm your <strong>NexusAI Assistant</strong>. I can help with admissions, timetables, events, navigation, faculty info, and more. What would you like to know?</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Type your question...">
+                    <button id="chat-send" class="btn btn-primary btn-send">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="./main.js"></script>
+</body>
+</html>
